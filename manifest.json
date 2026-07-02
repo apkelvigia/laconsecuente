@@ -1,0 +1,24 @@
+﻿{
+  "name": "La Consecuente 94.3 Uruguay",
+  "short_name": "La Consecuente",
+  "description": "Radio en vivo La Consecuente 94.3 Uruguay",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#07142e",
+  "background_color": "#07142e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://i.imgur.com/GZQMkI3.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.imgur.com/GZQMkI3.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
