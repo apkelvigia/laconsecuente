@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" sizes="192x192" href="https://i.imgur.com/GZQMkI3.jpeg">
+<link rel="icon" sizes="512x512" href="https://i.imgur.com/GZQMkI3.jpeg">
+<link rel="apple-touch-icon" href="https://i.imgur.com/GZQMkI3.jpeg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#07142e">
+<title>La Consecuente 94.3 Uruguay</title>
+<link rel="manifest" href="manifest.json">
+<style>
+* {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif;}
+body { background: linear-gradient(180deg, #07142e, #0f2a55, #07142e); min-height: 100vh; padding: 12px; color: #fff; }
+.contenedor { max-width: 460px; margin: 0 auto; text-align: center; }
+.bloque-reproductor { background: rgba(255,255,255,0.06); border-radius: 20px; padding: 18px 16px; border: 1px solid #ffd700; box-shadow: 0 0 20px rgba(255,215,0,0.3); margin-bottom: 18px; }
+.logo-radio { width: 110px; height: 110px; border-radius: 50%; border: 3px solid #ffd700; box-shadow: 0 0 22px rgba(255,215,0,0.5); margin: 0 auto 12px; object-fit: cover; transition: all 0.3s ease; }
+.logo-girando { animation: girarSuave 22s linear infinite; }
+@keyframes girarSuave { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+h1 { font-size: 22px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; color: #ffd700; }
+.frecuencia { font-size: 16px; color: #fff; font-weight: bold; margin-bottom: 10px; }
+.estado-vivo { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 215, 0, 0.1); padding: 4px 10px; border-radius: 20px; border: 1px solid #ffd700; margin-bottom: 10px; }
+.punto-rojo { width: 9px; height: 9px; border-radius: 50%; background: #ffd700; box-shadow: 0 0 8px #ffd700; animation: latido 2s infinite; }
+@keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.info-estado { font-size: 14px; margin-bottom: 10px; min-height: 20px; color: #fff; }
+.controles { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.btn-control { width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.1); color: #ffd700; font-size: 17px; cursor: pointer; }
+.btn-play { width: 52px; height: 52px; background: #ffd700; color: #000; box-shadow: 0 0 16px rgba(255,215,0,0.5); font-size: 22px; }
+.grid-botones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.boton { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; border-radius: 12px; border: none; color: #fff; font-size: 12px; font-weight: bold; min-height: 68px; text-decoration: none; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+.instalar { background: #ffd700; color: #000; }
+.caja-info { text-align: left; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 12px; border: 1px solid #ffd700; }
+.pie { font-size: 11px; color: #ccc; padding-top: 15px; border-top: 1px solid #ffd700; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+  <div class="bloque-reproductor">
+    <img id="logoRadio" class="logo-radio" src="https://i.imgur.com/GZQMkI3.jpeg" alt="Logo">
+    <h1>La Consecuente</h1>
+    <div class="frecuencia">94.3 - URUGUAY</div>
+    <div class="estado-vivo"><span class="punto-rojo"></span><span>EN VIVO</span></div>
+    <div class="info-estado" id="infoEstado">Presione Play para iniciar</div>
+    <div class="controles">
+      <button class="btn-control" id="btnBajarVol">🔉</button>
+      <button class="btn-control btn-play" id="btnPlay">▶</button>
+      <button class="btn-control" id="btnSubirVol">🔊</button>
+    </div>
+    <audio id="reproductor" preload="none"></audio>
+  </div>
+  
+  <div class="grid-botones">
+    <a href="https://wa.me/59895773869" class="boton" style="background:#25d366">💬 WhatsApp</a>
+    <a href="https://www.facebook.com/94.3FmSanlorenzo" class="boton" style="background:#1877f2">f Facebook</a>
+    <a href="https://www.instagram.com/laconsecuentefutbolycarnaval" class="boton" style="background:#e1306c">📸 Instagram</a>
+    <a href="https://www.tiktok.com/@sergiosamaniego6" class="boton" style="background:#000">🎵 TikTok</a>
+    <a href="https://youtube.com/@laconsecuenteeventos" class="boton" style="background:#ff0000">▶️ YouTube</a>
+    <button id="botonInstalar" class="boton instalar" style="display: none;">📲 Instalar App</button>
+  </div>
+
+  <div class="caja-info">
+    <p><strong>¿Cómo instalar la App?</strong></p>
+    <p>• Si usás Facebook: Tocá los 3 puntitos y elegí "Abrir en navegador".</p>
+    <p>• <strong>Importante:</strong> Si no ves el botón "Instalar", tocá los 3 puntitos del navegador y seleccioná <strong>"Agregar a pantalla de inicio"</strong>.</p>
+    <p>• Soporte: 📞 3462 598048</p>
+  </div>
+
+  <div class="pie">
+    © Desarrollado por <b>El Vigía</b><br>
+    Si querés tu propia aplicación, comunícate al: +54 9 3462 598048 - Argentina
+  </div>
+</div>
+
+<script>
+const audio = document.getElementById('reproductor');
+const btnPlay = document.getElementById('btnPlay');
+const infoEstado = document.getElementById('infoEstado');
+const logo = document.getElementById('logoRadio');
+const señales = ["https://stream.espora.org/laconsecuente1", "https://radios.yanapak.org/laconsecuente"];
+let señalActiva = 0;
+
+function manejarError() {
+    señalActiva = señalActiva === 0 ? 1 : 0;
+    infoEstado.textContent = "Reconectando...";
+    audio.src = señales[señalActiva];
+    audio.play();
+}
+
+function iniciarReproduccion() {
+    if (audio.paused) {
+        audio.src = señales[señalActiva];
+        audio.play().then(() => {
+            infoEstado.textContent = "✅ Transmitiendo EN VIVO";
+            btnPlay.textContent = "⏸";
+            logo.classList.add("logo-girando");
+        }).catch(() => {
+            manejarError();
+        });
+    } else {
+        audio.pause();
+        audio.src = "";
+        btnPlay.textContent = "▶";
+        infoEstado.textContent = "Transmisión detenida";
+        logo.classList.remove("logo-girando");
+    }
+}
+
+audio.addEventListener('error', manejarError);
+btnPlay.addEventListener('click', iniciarReproduccion);
+document.getElementById('btnBajarVol').addEventListener('click', ()=> audio.volume = Math.max(0, audio.volume - 0.1));
+document.getElementById('btnSubirVol').addEventListener('click', ()=> audio.volume = Math.min(1, audio.volume + 0.1));
+
+window.addEventListener("beforeinstallprompt", e=>{e.preventDefault();document.getElementById("botonInstalar").style.display="flex";window.deferredPrompt=e;});
+document.getElementById("botonInstalar").addEventListener("click", ()=>{ if(window.deferredPrompt) window.deferredPrompt.prompt(); });
+</script>
+</body>
+</html>
